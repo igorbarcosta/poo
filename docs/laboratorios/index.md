@@ -36,5 +36,6 @@ referências para as necessidades de cada projeto.
 
 - [Laboratório 19 — Iniciando seu jogo](../aulas/laboratorio-19-iniciando-seu-jogo.md) — início do Projeto 3, com engine comum, jogo próprio e Megamania como referência.
 - [Laboratório 21 — Objetos que interagem no seu jogo](../aulas/laboratorio-21-objetos-que-interagem-no-seu-jogo.md) — participante visível, interação, testes e reinício.
+- [Laboratório 22 — Finalizando seu jogo](../aulas/laboratorio-22-finalizando-seu-jogo.md) — fechamento do Projeto 3, com rodada completa, interface, herança e exceção.
 
 Novas práticas serão publicadas progressivamente, conforme a evolução da turma e dos projetos.

@@ -231,6 +231,8 @@ Guarde a pasta completa do projeto com as alterações e os testes: o jogo
 continuará evoluindo. As escolhas, previsões e anotações de investigação são
 apoio ao trabalho; não é necessário produzir um relatório.
 
+A próxima etapa é o [Laboratório 22 — Finalizando seu jogo](laboratorio-22-finalizando-seu-jogo.md).
+
 Consulte as orientações de entrega no
 [Google Classroom](https://classroom.google.com/c/ODcwOTgzNDMyMjc5).
 

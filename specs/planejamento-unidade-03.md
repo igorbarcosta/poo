@@ -173,6 +173,22 @@ O [Laboratório 21](planejamento-laboratorio-21.md) evolui o jogo com um
 participante visível e uma interação com o jogador, verificada no modelo e
 integrada à apresentação e ao reinício. Não exige aplicação de exceções.
 
+## Fechamento do Projeto 3
+
+O professor definiu o Laboratório 22 como uma prática autônoma de uma semana.
+O estudante continua seu projeto individual e prepara uma rodada com
+objetivo, término observável e reinício. O roteiro encadeia quatro
+incrementos, da rodada completa à integração de um contrato por interface,
+uma hierarquia com comportamento compartilhado e uma regra protegida por
+exceção. Os estudantes podem reaproveitar as estruturas já presentes e
+evoluir o comportamento no próprio jogo.
+
+O repertório de interface e herança vem das Aulas 17 e 18. A Aula 21 prepara
+a escolha do contrato que justifica a exceção e as verificações de caso
+válido, caso inválido e estado preservado. JUnit e o programa de diagnóstico
+são caminhos para a conferência. A integração com a engine e a verificação
+do reinício retomam os Laboratórios 19 e 21. [Roteiro do Laboratório 22](../docs/aulas/laboratorio-22-finalizando-seu-jogo.md)
+
 ## Planejamento que permanece evolutivo
 
 - Capacidades e limites da primeira distribuição da engine, após verificar
