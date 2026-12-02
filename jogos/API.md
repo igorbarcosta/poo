@@ -10,7 +10,7 @@ pontuação, vitória ou derrota: esses conceitos pertencem ao seu modelo.
 | --- | --- |
 | `Jogo` | Fornece título, atualiza o estado e desenha usando a tela recebida. |
 | `Entrada` | Consulta direções e ações do teclado, sem acessar a biblioteca gráfica. |
-| `Tela` | Solicita formas e texto, sem administrar janela ou renderizador. |
+| `Tela` | Solicita formas, texto e imagens. |
 
 `MeuJogo` já implementa `Jogo`:
 
@@ -60,12 +60,19 @@ tela.retangulo(x, y, largura, altura, cor);
 tela.circulo(x, y, raio, cor);
 tela.triangulo(x1, y1, x2, y2, x3, y3, cor);
 tela.texto(texto, x, y, escala, cor);
+tela.imagem("imagens/cajado.png", x, y, largura, altura);
 ```
 
 Para retângulos, `(x, y)` é o canto inferior esquerdo; para círculos, é o centro.
 No texto, `(x, y)` marca o início da linha pela sua referência superior de desenho.
 Escala `1` usa tamanho lógico de aproximadamente vinte unidades.
 Desenhos posteriores podem cobrir desenhos anteriores.
+
+Para imagens, coloque o PNG em `src/main/resources` do projeto e passe o
+caminho relativo a essa pasta, com barras `/`. A posição indica o canto
+inferior esquerdo e as dimensões correspondem à área desenhada. O canal
+alfa do PNG controla a transparência. O [exemplo de imagem](exemplo-imagem/README.md)
+permite alternar entre um PNG e um retângulo que ocupa a mesma área.
 
 As cores disponíveis são `Cor.FUNDO`, `PAINEL`, `LINHA`, `BRANCO`, `CINZA`,
 `CIANO`, `AZUL`, `LARANJA` e `VERMELHO`. A fonte já acompanha a engine com
@@ -87,8 +94,7 @@ ao evoluir o seu domínio.
 
 ## Comportamentos de referência
 
-O [catálogo de exemplos](EXEMPLOS.md) apresenta quatro demonstrações
-independentes: mapa e câmera, salas conectadas, chave e porta e patrulha.
-Elas usam os contratos acima, sem novas operações na engine. No mapa, as
+O [catálogo de exemplos](EXEMPLOS.md) apresenta seis demonstrações
+independentes com a mesma engine. No mapa, as
 posições pertencem ao mundo; a câmera converte essas posições apenas para
 desenho. O tamanho lógico da tela continua sendo 960 × 720.

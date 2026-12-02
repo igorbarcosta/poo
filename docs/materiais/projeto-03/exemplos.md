@@ -1,8 +1,7 @@
 # Exemplos para o seu jogo
 
-Escolha um comportamento que você deseja acrescentar ao seu projeto. Os quatro
-exemplos abaixo são pequenas demonstrações independentes, com o mesmo jogador
-ciano, controles e organização de código. Todos usam a engine já fornecida.
+Escolha um comportamento que você deseja acrescentar ao seu projeto. As seis
+demonstrações são independentes e usam a mesma engine e os controles da base.
 
 **[Baixar a base com os exemplos — ZIP](base-jogo-poo.zip)**
 
@@ -17,10 +16,12 @@ aguarde a importação Java e selecione uma das opções abaixo em
 | [Mudança de ambiente](#salas-conectadas) | Exemplo — Salas conectadas | `exemplo-salas/README.md` |
 | [Uma passagem que exige um item](#chave-e-porta) | Exemplo — Chave e porta | `exemplo-chave-porta/README.md` |
 | [Movimento autônomo](#inimigo-em-patrulha) | Exemplo — Inimigo em patrulha | `exemplo-patrulha/README.md` |
+| [Imagem PNG com transparência](#imagem-png-com-transparencia) | Exemplo — Imagem PNG | `exemplo-imagem/README.md` |
+| [Movimento entre inimigos](#inimigos-sem-sobreposicao) | Exemplo — Inimigos sem sobreposição | `exemplo-inimigos/README.md` |
 
-Setas/WASD movem; R reinicia; Esc fecha; F11 alterna tela cheia. Enter
-interage nas salas e na porta. Encerre a execução anterior antes de abrir
-outro exemplo. O [Laboratório 19](../../aulas/laboratorio-19-iniciando-seu-jogo.md)
+Setas ou WASD movem, R reinicia, Esc fecha e F11 alterna tela cheia. Enter
+interage nas salas e na porta e alterna o visual no exemplo de PNG. Encerre
+a execução anterior antes de abrir outro exemplo. O [Laboratório 19](../../aulas/laboratorio-19-iniciando-seu-jogo.md)
 apresenta a preparação do ambiente e a execução da base.
 
 ## Mapa e câmera
@@ -96,22 +97,131 @@ Para adaptar só a patrulha, a classe `Inimigo` pode ser usada sem as outras
 classes do modelo. Configure limites e velocidade e encaminhe a atualização
 no ciclo do seu jogo. Perseguição e dano são evoluções separadas.
 
+## Imagem PNG com transparência
+
+![Cajado com esfera azul sobre fundo quadriculado que aparece pelos recortes transparentes.](../../assets/exemplos-jogos/imagem.png)
+
+Mova o cajado sobre o quadriculado. O fundo aparece nos recortes do PNG e o
+brilho branco continua visível. Pressione Enter para alternar entre o cajado
+e um retângulo da mesma altura e largura. As duas versões ocupam a mesma
+posição quando você troca o visual.
+
+### Troque o desenho de um objeto do seu jogo
+
+1. Na pasta `exemplo-imagem` do ZIP, pegue
+   `src/main/resources/imagens/cajado.png`. Coloque esse arquivo em
+   `src/main/resources/imagens/` **do seu jogo**.
+2. Abra `JogoImagem.java` no exemplo e encontre a chamada a `tela.imagem`
+   em `desenhar`. No `desenhar` do seu jogo, localize a chamada que pinta
+   o objeto que você quer trocar.
+3. Passe a posição do seu objeto e as dimensões visuais à chamada de
+   imagem. Por exemplo, se você quer trocar o retângulo do jogador da base,
+   substitua a chamada a `tela.retangulo` desse jogador por:
+
+    ```java
+    tela.imagem("imagens/cajado.png", jogador.getX(), jogador.getY(), 36, 104);
+    ```
+
+O caminho `imagens/cajado.png` parte de `src/main/resources`. A posição deve
+indicar o **canto inferior esquerdo** do desenho. Os últimos dois valores
+são a largura e a altura na tela. Para reduzir pela metade, use `18` e `52`.
+A área de colisão vem das dimensões que o modelo já usa.
+
+??? tip "Se `tela.imagem` ainda não aparece no seu projeto"
+
+    Abra a pasta `engine` do ZIP atualizado. Incorpore ao seu projeto os
+    arquivos abaixo, preservando as alterações que você já fez neles.
+
+    - `src/main/java/br/edu/ifpb/jogos/base/Tela.java` declara `imagem`.
+    - `src/main/java/br/edu/ifpb/jogos/desktop/TelaLibGdx.java` carrega e
+      desenha a imagem.
+
+    Salve e volte a executar o seu jogo para compilar com a engine atualizada.
+
+Para conferir, mova o objeto sobre uma área de outra cor. Você deve ver o
+fundo pelas partes vazadas. O brilho branco da esfera deve aparecer junto
+com a imagem.
+
+## Inimigos sem sobreposição
+
+![Quatro inimigos laranja numerados se aproximam do jogador ciano e permanecem separados.](../../assets/exemplos-jogos/inimigos.png)
+
+Espere os quatro inimigos se aproximarem do jogador. Os contornos mostram
+quando os retângulos encostam. Mova o jogador para cima ou para baixo e
+observe os inimigos que conseguem avançar pelo eixo livre.
+
+### Confira o destino antes de mover o inimigo
+
+No ZIP, abra `exemplo-inimigos` e localize `Inimigo.java` no pacote `modelo`.
+Os métodos `tentarMover` e `sobrepoe` são o trecho que você pode adaptar à
+sua classe de inimigo. No exemplo, `x` e `y` guardam o canto inferior
+esquerdo, `TAMANHO` vale `44` e todos os inimigos são quadrados.
+
+```java
+boolean tentarMover(double dx, double dy, List<Inimigo> inimigos) {
+    double novoX = x + dx;
+    double novoY = y + dy;
+    for (Inimigo outro : inimigos) {
+        if (outro != this && outro.sobrepoe(novoX, novoY)) {
+            return false;
+        }
+    }
+    x = novoX;
+    y = novoY;
+    return true;
+}
+
+private boolean sobrepoe(double outroX, double outroY) {
+    return x < outroX + TAMANHO && x + TAMANHO > outroX
+            && y < outroY + TAMANHO && y + TAMANHO > outroY;
+}
+```
+
+`novoX` e `novoY` são a posição proposta. A comparação ignora o próprio
+inimigo (`outro != this`) e consulta as posições atuais dos demais. O
+`return false` encerra a tentativa antes de mudar `x` e `y`. Os sinais `<`
+e `>` permitem encostar as bordas.
+
+### Encaixe a checagem na sua atualização
+
+1. Na classe que coordena sua partida, passe a lista de inimigos ao método
+   que move cada um. Veja o laço em `Partida.atualizar` no exemplo. Atualize
+   um inimigo por vez, usando a posição já confirmada dos anteriores.
+2. No método de movimento do seu inimigo, calcule `dx` e `dy` como já faz.
+   No ponto em que você gravaria `x` e `y`, tente os deslocamentos em cada
+   eixo. O exemplo faz isso no fim de `Inimigo.aproximar`.
+
+    ```java
+    tentarMover(dx, 0, inimigos);
+    tentarMover(0, dy, inimigos);
+    ```
+
+3. Ajuste o trecho aos campos da sua classe e importe `java.util.List`.
+   Se os inimigos têm tamanhos diferentes, compare a largura e a altura
+   reais dos dois retângulos. Crie os inimigos em posições livres e use
+   deslocamentos curtos por atualização.
+
+Para conferir, faça dois inimigos se aproximarem. Eles devem conseguir
+encostar as bordas. Depois, faça um deles tentar um movimento diagonal
+com um dos eixos bloqueado. Ele ainda pode avançar pelo eixo livre.
+
 ## Localizar, testar e reaproveitar
 
-Cada pasta possui `Iniciar...`, `Jogo...`, `modelo/`, testes e um README.
+Cada pasta possui `Iniciar...`, `Jogo...`, testes e um README. Procure as
+regras em `modelo/` quando o exemplo tiver esse pacote.
 O arquivo `EXEMPLOS.md`, na raiz do ZIP, reúne os atalhos e um roteiro comum:
 
 1. Execute e siga as observações do guia do exemplo escolhido.
-2. Siga uma chamada da entrada até o objeto que altera o estado.
+2. Siga uma chamada da entrada até a alteração de estado ou acompanhe o
+   caminho que desenha esse estado.
 3. Localize os testes e confira o comportamento sem abrir a janela.
 4. Leia as classes necessárias e adapte a colaboração ao seu modelo.
 5. Integre atualização, desenho e reinício e verifique o resultado.
 
 Se copiar classes para `src/main/java/meujogo/`, ajuste `package` e imports.
 Se seu projeto já tem um jogador ou inventário, aproveite esses objetos.
-Não copie os arquivos de build, a engine ou as configurações por cima do jogo
-em andamento. Os exemplos são referências; não é necessário reunir todos
-os mecanismos no mesmo projeto.
+Mantenha a pasta e as configurações do seu projeto e incorpore a mudança
+descrita no guia do exemplo escolhido.
 
 Para executar os testes, use **Terminal → Executar Tarefa → Verificar todos
 os jogos e exemplos**. O README também apresenta comandos por exemplo.

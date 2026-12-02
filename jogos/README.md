@@ -8,7 +8,8 @@ O Megamania está incluído como exemplo para consultar e executar. Todos os
 jogos usam a mesma engine.
 
 **[Exemplos para observar e adaptar](EXEMPLOS.md):** mapa e câmera, salas
-conectadas, chave e porta e inimigo em patrulha. Cada um tem opção própria
+conectadas, chave e porta, inimigo em patrulha, imagem PNG e inimigos sem
+sobreposição. Cada um tem opção própria
 de F5, guia de leitura e testes. Abra uma cópia nova da distribuição em outra
 pasta se precisar consultá-los sem alterar seu jogo em andamento.
 

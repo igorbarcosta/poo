@@ -177,4 +177,4 @@ para revisar a versão que vai enviar. Consulte as orientações de envio no
 - [Aula 17 — Inventário de jogo: interfaces e capacidades](aula-17-inventario-de-jogo-interfaces-e-capacidades.md) — uma mesma capacidade usada com tipos diferentes.
 - [Aula 18 — Compartilhando regras sem perder os contratos](aula-18-compartilhando-regras-sem-perder-os-contratos.md) — classe-base, subclasses e variação de comportamento.
 - [Aula 21 — Quando uma operação não pode continuar](aula-21-quando-uma-operacao-nao-pode-continuar.md) — contratos, exceções e verificação da recusa.
-- [Exemplos para o seu jogo](../materiais/projeto-03/exemplos.md) — implementações de referência para portas, salas e inimigos.
+- [Exemplos para o seu jogo](../materiais/projeto-03/exemplos.md) — portas, salas, imagens PNG e movimento de inimigos, entre outros exemplos.

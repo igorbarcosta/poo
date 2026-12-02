@@ -3,6 +3,7 @@ package br.edu.ifpb.jogos.desktop;
 import br.edu.ifpb.jogos.base.Cor;
 import br.edu.ifpb.jogos.base.Tela;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -21,10 +22,10 @@ class TelaLibGdx implements Tela, Disposable {
     private final FreeTypeFontGenerator gerador = new FreeTypeFontGenerator(
             Gdx.files.classpath("fontes/DejaVuSans.ttf"));
     private final Map<Integer, BitmapFont> fontes = new HashMap<>();
+    private final Map<String, Texture> imagens = new HashMap<>();
     private final FitViewport viewport;
     private float escalaPixels;
     private boolean desenhandoFormas;
-    private boolean desenhandoTexto;
 
     TelaLibGdx(FitViewport viewport) {
         this.viewport = viewport;
@@ -48,9 +49,8 @@ class TelaLibGdx implements Tela, Disposable {
     }
 
     private void prepararForma(Cor cor) {
-        if (desenhandoTexto) {
+        if (lote.isDrawing()) {
             lote.end();
-            desenhandoTexto = false;
         }
 
         if (!desenhandoFormas) {
@@ -88,18 +88,20 @@ class TelaLibGdx implements Tela, Disposable {
                 (float) x3, (float) y3);
     }
 
-    @Override
-    public void texto(String texto, double x, double y, double escala, Cor cor) {
+    private void prepararLote() {
         if (desenhandoFormas) {
             formas.end();
             desenhandoFormas = false;
         }
 
-        if (!desenhandoTexto) {
+        if (!lote.isDrawing()) {
             lote.begin();
-            desenhandoTexto = true;
         }
+    }
 
+    @Override
+    public void texto(String texto, double x, double y, double escala, Cor cor) {
+        prepararLote();
         int tamanho = EscalaDaTela.tamanhoFonte(escala, escalaPixels);
         BitmapFont fonte = fontes.computeIfAbsent(tamanho, this::criarFonte);
         int rgb = cor.getRgb();
@@ -110,6 +112,19 @@ class TelaLibGdx implements Tela, Disposable {
                 1);
         fonte.getData().setScale((float) (20 * escala / tamanho));
         fonte.draw(lote, texto, (float) x, (float) y);
+    }
+
+    @Override
+    public void imagem(String caminho, double x, double y, double largura, double altura) {
+        Texture imagem = imagens.computeIfAbsent(caminho, this::carregarImagem);
+        prepararLote();
+        lote.draw(imagem, (float) x, (float) y, (float) largura, (float) altura);
+    }
+
+    private Texture carregarImagem(String caminho) {
+        Texture imagem = new Texture(Gdx.files.classpath(caminho));
+        imagem.setFilter(TextureFilter.Nearest, TextureFilter.Nearest);
+        return imagem;
     }
 
     private BitmapFont criarFonte(int tamanho) {
@@ -133,14 +148,14 @@ class TelaLibGdx implements Tela, Disposable {
             desenhandoFormas = false;
         }
 
-        if (desenhandoTexto) {
+        if (lote.isDrawing()) {
             lote.end();
-            desenhandoTexto = false;
         }
     }
 
     @Override
     public void dispose() {
+        imagens.values().forEach(Texture::dispose);
         formas.dispose();
         lote.dispose();
         liberarFontes();

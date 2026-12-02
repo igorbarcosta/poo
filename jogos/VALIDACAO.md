@@ -1,5 +1,16 @@
 # Validação da base de desenvolvimento
 
+## Ampliação — imagem PNG e inimigos sem sobreposição
+
+- `verificar` passou com 51 testes em Linux/WSL, com JDK 25.0.5.1. Os novos
+  testes cobrem o recurso empacotado e os movimentos livres e bloqueados.
+- Os dois `installDist` passaram. As janelas em Xvfb responderam a
+  movimento, reinício e saída. Enter alternou o PNG e o retângulo na mesma
+  posição, e os inimigos foram observados em aproximação e após o reinício.
+- Os dois módulos compilaram e passaram seus testes após extração do ZIP
+  para uma pasta com espaços no nome. As oito configurações do VS Code
+  foram conferidas no JSON.
+
 ## Ampliação — quatro exemplos independentes
 
 Foram acrescentados mapa/câmera, salas conectadas, chave/porta e patrulha,

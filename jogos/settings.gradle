@@ -1,3 +1,4 @@
 rootProject.name = 'meu-jogo'
 include 'engine', 'exemplo-megamania'
 include 'exemplo-mapa', 'exemplo-salas', 'exemplo-chave-porta', 'exemplo-patrulha'
+include 'exemplo-imagem', 'exemplo-inimigos'

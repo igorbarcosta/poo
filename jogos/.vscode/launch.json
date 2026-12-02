@@ -72,6 +72,30 @@
             "osx": {
                 "vmArgs": "--enable-native-access=ALL-UNNAMED -XstartOnFirstThread"
             }
+        },
+        {
+            "type": "java",
+            "request": "launch",
+            "name": "Exemplo — Imagem PNG",
+            "mainClass": "br.edu.ifpb.jogos.exemplos.imagem.IniciarImagem",
+            "projectName": "exemplo-imagem",
+            "cwd": "${workspaceFolder}",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED",
+            "osx": {
+                "vmArgs": "--enable-native-access=ALL-UNNAMED -XstartOnFirstThread"
+            }
+        },
+        {
+            "type": "java",
+            "request": "launch",
+            "name": "Exemplo — Inimigos sem sobreposição",
+            "mainClass": "br.edu.ifpb.jogos.exemplos.inimigos.IniciarInimigos",
+            "projectName": "exemplo-inimigos",
+            "cwd": "${workspaceFolder}",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED",
+            "osx": {
+                "vmArgs": "--enable-native-access=ALL-UNNAMED -XstartOnFirstThread"
+            }
         }
     ]
 }

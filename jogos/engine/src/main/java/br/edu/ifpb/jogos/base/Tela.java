@@ -13,4 +13,9 @@ public interface Tela {
                    double x3, double y3, Cor cor);
 
     void texto(String texto, double x, double y, double escala, Cor cor);
+
+    /** Desenha uma imagem dos recursos do projeto, com origem no canto inferior esquerdo. */
+    default void imagem(String caminho, double x, double y, double largura, double altura) {
+        throw new UnsupportedOperationException("Esta implementação de Tela não desenha imagens.");
+    }
 }
