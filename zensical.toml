@@ -40,6 +40,7 @@ nav = [
     { "19 — Correção da Prova da Unidade 02" = "aulas/aula-19-correcao-da-prova-da-unidade-02.md" },
     { "20 — Entendendo a estrutura de um jogo orientado a objetos" = "aulas/aula-20-entendendo-a-estrutura-de-um-jogo.md" },
     { "21 — Quando uma operação não pode continuar" = "aulas/aula-21-quando-uma-operacao-nao-pode-continuar.md" },
+    { "22 — Revisão de POO com questões de concurso" = "aulas/aula-22-revisao-de-poo-com-questoes-de-concurso.md" },
   ] },
   { "Laboratórios" = [
     { "Laboratórios" = "laboratorios/index.md" },

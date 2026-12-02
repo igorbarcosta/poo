@@ -41,5 +41,6 @@ Da leitura de uma aplicação executável à compreensão de suas responsabilida
 
 - [Aula 20 — Entendendo a estrutura de um jogo orientado a objetos](aula-20-entendendo-a-estrutura-de-um-jogo.md): percursos de movimento, disparo e impacto no Megamania como referência para o próprio jogo.
 - [Aula 21 — Quando uma operação não pode continuar](aula-21-quando-uma-operacao-nao-pode-continuar.md): exceções, proteção de contratos e diagnóstico de falhas no Megamania.
+- [Aula 22 — Revisão de POO com questões de concurso](aula-22-revisao-de-poo-com-questoes-de-concurso.md) reúne 20 questões adaptadas sobre objetos, contratos, diagnóstico e testes.
 
 As páginas serão adicionadas somente à medida que os encontros forem planejados. A sequência detalhada poderá evoluir conforme o desenvolvimento da turma.

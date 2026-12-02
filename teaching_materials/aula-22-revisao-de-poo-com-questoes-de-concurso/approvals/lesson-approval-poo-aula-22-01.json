@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "approval_id": "lesson-approval-poo-aula-22-01",
+  "decision": "approved",
+  "semantic_hash_version": "docemas-lesson-semantic-v1",
+  "lesson_design": {
+    "identity": "lesson-design-poo-aula-22",
+    "path": "lesson-design.md",
+    "sha256": "f20ceb798abcc5435de524acbba928a7fa217203ada08a06d86f99082e105b5b"
+  },
+  "lesson": {
+    "identity": "lesson-poo-aula-22",
+    "path": "lesson.md",
+    "sha256": "6635a09f115f1ca2862bac8ad01ca00ca8861bfb00e1bc1c208938cb57725b28"
+  },
+  "combined_semantic_sha256": "b12b3f59c39e2e4779b4aed59b506e3446d7861e929cdf2dba950ed088d59006",
+  "approved_at": "2026-12-02T23:00:23.927032+00:00",
+  "approver": {
+    "identity": "human-professor-poo",
+    "source": "O professor aprovou a seleção com “Ok. Aprovado. Prepare a aula.” e, após receber o roteiro, solicitou “Faça os slides e coloque no roteiro”. O registro inclui os links de distribuição solicitados."
+  },
+  "consumer_context_refs": [
+    "slides/presentation-profile.md"
+  ]
+}
